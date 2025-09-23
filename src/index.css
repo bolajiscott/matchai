@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 27% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 27% 4%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 27% 6%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 263 70% 50%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 282 83% 67%;
+
+    --secondary: 220 27% 8%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 27% 8%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 191 91% 49%;
+    --accent-foreground: 220 27% 4%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 27% 12%;
+    --input: 220 27% 8%;
+    --ring: 263 70% 50%;
+
+    --radius: 0.75rem;
+
+    /* Web3 Design System */
+    --gradient-primary: linear-gradient(135deg, hsl(263 70% 50%), hsl(282 83% 67%));
+    --gradient-secondary: linear-gradient(135deg, hsl(191 91% 49%), hsl(263 70% 50%));
+    --gradient-accent: linear-gradient(135deg, hsl(282 83% 67%), hsl(191 91% 49%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 27% 4%) 0%, hsl(263 70% 8%) 50%, hsl(191 91% 8%) 100%);
+    
+    --shadow-glow: 0 0 40px hsl(263 70% 50% / 0.3);
+    --shadow-accent-glow: 0 0 30px hsl(191 91% 49% / 0.2);
+    --shadow-elegant: 0 10px 40px -10px hsl(220 27% 4% / 0.8);
+    
+    --glass-bg: hsl(220 27% 8% / 0.8);
+    --glass-border: hsl(220 27% 20% / 0.3);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 220 27% 6%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 263 70% 50%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 220 27% 8%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 27% 12%;
+    --sidebar-ring: 263 70% 50%;
+  }
+
+  .dark {
+    /* Dark theme uses same colors as default for Web3 aesthetic */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--gradient-hero);
+    min-height: 100vh;
+  }
+
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .gradient-text {
+    background: var(--gradient-secondary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-accent {
+    box-shadow: var(--shadow-accent-glow);
+  }
+}
